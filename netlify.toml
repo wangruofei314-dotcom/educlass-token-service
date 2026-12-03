@@ -1,0 +1,24 @@
+[build]
+  publish = "public"
+
+[functions]
+  directory = "functions"
+
+# 对外统一用干净路径，客户端只认 /token、/report、/health
+[[redirects]]
+  from = "/token"
+  to = "/.netlify/functions/token"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/report"
+  to = "/.netlify/functions/report"
+  status = 200
+  force = true
+
+[[redirects]]
+  from = "/health"
+  to = "/.netlify/functions/health"
+  status = 200
+  force = true
